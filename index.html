@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAF App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #eef2f7;
+}
+
+.header {
+    background: linear-gradient(180deg,#e11d48,#7f1d1d);
+    color: white;
+    padding: 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo {
+    width: 50px;
+}
+
+.tabs {
+    display: flex;
+    background: white;
+}
+
+.tab {
+    flex:1;
+    text-align:center;
+    padding:10px;
+    cursor:pointer;
+}
+
+.active {
+    background:#111827;
+    color:white;
+}
+
+.content {
+    padding:10px;
+}
+
+.card {
+    background:white;
+    margin-bottom:8px;
+    padding:10px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.team {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.team img {
+    width:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>
+        <b>14ª Copa CAF</b><br>
+        Torneio Roque Gancho
+    </div>
+    <img src="logo.png" class="logo">
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="showTab('tabela', this)">Tabela</div>
+    <div class="tab" onclick="showTab('artilharia', this)">Artilharia</div>
+    <div class="tab" onclick="showTab('jogos', this)">Jogos</div>
+</div>
+
+<div id="tabela" class="content">
+    <div class="card">
+        <div class="team"><img src="clubs/manchester-city.png">Manchester City</div>
+        <b>7</b>
+    </div>
+    <div class="card">
+        <div class="team"><img src="clubs/real-madrid.png">Real Madrid</div>
+        <b>7</b>
+    </div>
+    <div class="card">
+        <div class="team"><img src="clubs/psg.png">PSG</div>
+        <b>6</b>
+    </div>
+</div>
+
+<div id="artilharia" class="content" style="display:none;">
+    <div class="card">Ezequiel - 7 gols</div>
+    <div class="card">Vitor Hugo - 3 gols</div>
+</div>
+
+<div id="jogos" class="content" style="display:none;">
+    <div class="card">City vs PSG - Domingo</div>
+</div>
+
+<script>
+function showTab(id, el){
+    document.querySelectorAll('.content').forEach(e=>e.style.display='none');
+    document.getElementById(id).style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
